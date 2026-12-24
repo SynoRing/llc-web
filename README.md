@@ -39,4 +39,5 @@ npm run dev -- --port 4173
 - 动画与静态首帧为 `public/assets/gesture-sequence.mp4` 和 `public/assets/gesture-sequence.webp`。将上述三个原片依次保存为 `9465544.mp4`、`9019587.mp4` 和 `9465182.mp4`，在安装 NumPy、Pillow 和 ffmpeg 的环境中运行 `python3 art/render-hand.py /path/to/clips` 即可重新生成。
 - 首屏背景的细线取自双手划开镜头的指尖轮廓，浏览器以 SVG 贝塞尔曲线绘制。运行 `python3 art/render-traces.py /path/to/clips/9465182.mp4` 可重新生成 `art/gesture-traces.svg`。曲线在中段错开起伏，与点阵手势共用首屏的播放按钮。影像本身是银灰色，点阵的颜色由 `src/style.css` 中 `.hero-art::after` 的渐变叠加。
 - Syno Ring R1 产品图和标志来自现有 Syno 品牌素材。
-- 英文字体 Manrope 使用 SIL Open Font License 1.1。[字体作者](https://github.com/googlefonts/manrope) · [字体许可](public/assets/manrope-license.txt)
+- 英文字体 Figtree 使用 SIL Open Font License 1.1。[字体作者](https://github.com/erikdkennedy/figtree) · [字体许可](public/assets/figtree-license.txt)
+- 在开发模式下打开 `/type/` 可以用真实首页比较备选字体。备选字体中有几款从 Google Fonts 加载，该页面不进入正式构建。

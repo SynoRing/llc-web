@@ -7,6 +7,8 @@
     <title>字体试排 · Syno Labs</title>
     <link rel="icon" href="/assets/favicon.svg" />
     <link rel="stylesheet" href="./fonts.css" />
+    <!-- Candidates only. The chosen typeface is self-hosted before it ships. -->
+    <link id="candidates" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=Instrument+Sans:wght@400..700&amp;family=Hanken+Grotesk:wght@100..900&amp;family=Host+Grotesk:wght@300..800&amp;family=Funnel+Display:wght@300..800&amp;family=Schibsted+Grotesk:wght@400..900&amp;family=Albert+Sans:wght@100..900&amp;family=Red+Hat+Display:wght@300..900&amp;display=swap" />
     <link rel="stylesheet" href="./picker.css" />
     <script type="module" src="./picker.js"></script>
   </head>
@@ -14,15 +16,55 @@
     <main>
       <fieldset>
         <legend>首页字体试排</legend>
-        <label style="--face: &quot;Manrope&quot;">
-          <input type="radio" name="face" value="manrope" checked />
-          <span class="sample" aria-hidden="true">Intent</span>
-          <span class="name">Manrope <small>当前</small></span>
-        </label>
         <label style="--face: &quot;Figtree&quot;">
-          <input type="radio" name="face" value="figtree" />
+          <input type="radio" name="face" value="figtree" checked />
           <span class="sample" aria-hidden="true">Intent</span>
-          <span class="name">Figtree</span>
+          <span class="name">Figtree <small>当前</small></span>
+        </label>
+        <label style="--face: &quot;Manrope&quot;">
+          <input type="radio" name="face" value="manrope" />
+          <span class="sample" aria-hidden="true">Intent</span>
+          <span class="name">Manrope</span>
+        </label>
+        <label style="--face: &quot;Geist&quot;">
+          <input type="radio" name="face" value="geist" />
+          <span class="sample" aria-hidden="true">Intent</span>
+          <span class="name">Geist</span>
+        </label>
+        <label style="--face: &quot;Instrument Sans&quot;">
+          <input type="radio" name="face" value="instrument-sans" />
+          <span class="sample" aria-hidden="true">Intent</span>
+          <span class="name">Instrument Sans</span>
+        </label>
+        <label style="--face: &quot;Hanken Grotesk&quot;">
+          <input type="radio" name="face" value="hanken-grotesk" />
+          <span class="sample" aria-hidden="true">Intent</span>
+          <span class="name">Hanken Grotesk</span>
+        </label>
+        <label style="--face: &quot;Host Grotesk&quot;">
+          <input type="radio" name="face" value="host-grotesk" />
+          <span class="sample" aria-hidden="true">Intent</span>
+          <span class="name">Host Grotesk</span>
+        </label>
+        <label style="--face: &quot;Funnel Display&quot;">
+          <input type="radio" name="face" value="funnel-display" />
+          <span class="sample" aria-hidden="true">Intent</span>
+          <span class="name">Funnel Display</span>
+        </label>
+        <label style="--face: &quot;Schibsted Grotesk&quot;">
+          <input type="radio" name="face" value="schibsted-grotesk" />
+          <span class="sample" aria-hidden="true">Intent</span>
+          <span class="name">Schibsted Grotesk</span>
+        </label>
+        <label style="--face: &quot;Albert Sans&quot;">
+          <input type="radio" name="face" value="albert-sans" />
+          <span class="sample" aria-hidden="true">Intent</span>
+          <span class="name">Albert Sans</span>
+        </label>
+        <label style="--face: &quot;Red Hat Display&quot;">
+          <input type="radio" name="face" value="red-hat-display" />
+          <span class="sample" aria-hidden="true">Intent</span>
+          <span class="name">Red Hat Display</span>
         </label>
         <label style="--face: &quot;Commissioner&quot;">
           <input type="radio" name="face" value="commissioner" />
