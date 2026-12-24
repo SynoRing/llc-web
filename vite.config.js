@@ -2,6 +2,7 @@ import { defineConfig } from "vite";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { en, zh } from "./src/copy.js";
+import { renderPapers } from "./papers.js";
 import { crawlerFiles, pageMetadata } from "./seo.js";
 
 const template = fileURLToPath(new URL("./index.html", import.meta.url));
@@ -33,6 +34,7 @@ export default defineConfig(({ command, isPreview }) => ({
             ...pageMetadata(locale),
             gestureTraces: readFileSync(traceDrawing, "utf8"),
             languageOptions: languageOptions(locale),
+            papers: renderPapers(locale),
             productUrl: new URL(chinese ? "/zh" : "/", productOrigin).href.replace(/\/$/, ""),
           };
           const source = chinese ? readFileSync(template, "utf8") : html;

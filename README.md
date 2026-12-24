@@ -23,12 +23,20 @@ npm run dev -- --port 4173
 
 ## 编辑
 
-`index.html` 是两种语言共用的页面模板。文案在 `src/copy.js`，样式在 `src/style.css`。Vite 在开发和构建时生成完整的中英文 HTML。交互示例在浏览器中运行。自动播放会演示确认和中途改选目的地两条路径，手动选择阶段或文件夹时会暂停。
+`index.html` 是两种语言共用的页面模板。文案在 `src/copy.js`，样式在 `src/style.css`。三种色光分别代表语音、手势和上下文，颜色变量在样式文件开头的 `:root` 中，叠加后得到白色。Vite 在开发和构建时生成完整的中英文 HTML。交互示例在浏览器中运行。自动播放会演示确认和中途改选目的地两条路径，手动选择阶段或文件夹时会暂停。
+
+### 论文与技术报告
+
+条目写在 `src/papers.js`，由 `papers.js` 在构建时生成中英文内容。
+
+- 填写论文 `links` 中 `paperLink` 的 `url` 后，页面会显示「阅读论文」按钮。`url` 为 `null` 的链接不显示。
+- 技术报告的 `url` 为 `null` 时显示「即将发布」，填写后变为「阅读报告」按钮。
+- 论文图示说明各生成任务中哪些画面是已知的、哪些由模型生成，任务的掩码定义在 `src/paper-canvas.js`。它是示意图，不对应真实帧数。
 
 ## 手势动画与字体
 
 - 首屏把三个真人镜头采样到同一张点阵上。食指指向、单手张开、双手划开均按拍摄顺序正放，镜头切换在点阵内完成。[指向 · ROCKETMANN TEAM](https://www.pexels.com/video/close-up-of-a-hand-raising-the-index-finger-9465544/) · [张手 · Kevin Malik](https://www.pexels.com/video/a-person-doing-hand-gestures-9019587/) · [双手 · ROCKETMANN TEAM](https://www.pexels.com/video/close-up-of-hands-doing-gestures-9465182/) · [Pexels 许可](https://www.pexels.com/license/)
 - 动画与静态首帧为 `public/assets/gesture-sequence.mp4` 和 `public/assets/gesture-sequence.webp`。将上述三个原片依次保存为 `9465544.mp4`、`9019587.mp4` 和 `9465182.mp4`，在安装 NumPy、Pillow 和 ffmpeg 的环境中运行 `python3 art/render-hand.py /path/to/clips` 即可重新生成。
-- 首屏背景的细线取自双手划开镜头的指尖轮廓，浏览器以 SVG 贝塞尔曲线绘制。运行 `python3 art/render-traces.py /path/to/clips/9465182.mp4` 可重新生成 `art/gesture-traces.svg`。曲线在中段错开起伏，与点阵手势共用首屏的播放按钮。
+- 首屏背景的细线取自双手划开镜头的指尖轮廓，浏览器以 SVG 贝塞尔曲线绘制。运行 `python3 art/render-traces.py /path/to/clips/9465182.mp4` 可重新生成 `art/gesture-traces.svg`。曲线在中段错开起伏，与点阵手势共用首屏的播放按钮。影像本身是银灰色，点阵的颜色由 `src/style.css` 中 `.hero-art::after` 的渐变叠加。
 - Syno Ring R1 产品图和标志来自现有 Syno 品牌素材。
-- 英文字体 Figtree 使用 SIL Open Font License 1.1。[字体作者](https://github.com/erikdkennedy/figtree) · [字体许可](public/assets/figtree-license.txt)
+- 英文字体 Manrope 使用 SIL Open Font License 1.1。[字体作者](https://github.com/googlefonts/manrope) · [字体许可](public/assets/manrope-license.txt)

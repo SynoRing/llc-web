@@ -12,7 +12,7 @@ function applySelection() {
   // External product pages can be opened from the embedded homepage.
   if (!activeDocument || activeDocument !== frame.contentDocument) return;
   const root = activeDocument.documentElement;
-  if (choice.value === "figtree") {
+  if (choice.value === "manrope") {
     root.style.removeProperty("--sans");
     return;
   }

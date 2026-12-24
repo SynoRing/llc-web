@@ -1,5 +1,6 @@
 import "./studies.js";
 import "./intent-study.js";
+import "./paper-canvas.js";
 
 const menu = document.querySelector(".menu-button");
 const nav = document.querySelector(".main-nav");
@@ -34,7 +35,7 @@ for (const link of document.querySelectorAll("header a[hreflang]")) {
 }
 
 for (const [selector, count] of [
-  [".waves", 15],
+  [".waves", 34],
   [".waveform", 39],
 ]) {
   const wave = document.querySelector(selector);

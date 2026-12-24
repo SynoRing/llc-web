@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#101010" />
+    <meta name="theme-color" content="#0a0a0b" />
     <meta name="robots" content="max-image-preview:large" />
     <title>{{title}}</title>
     <meta name="description" content="{{description}}" />
@@ -30,7 +30,7 @@
     <meta name="twitter:image:alt" content="{{shareAlt}}" />
     <script type="application/ld+json">{{structuredData}}</script>
     <link rel="icon" href="/assets/favicon.svg" />
-    <link rel="preload" href="/assets/figtree.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href="/assets/manrope.ttf" as="font" type="font/ttf" crossorigin />
     <link rel="stylesheet" href="/src/style.css" />
     <script type="module" src="/src/main.js"></script>
   </head>
@@ -44,12 +44,13 @@
         <nav class="main-nav" id="navigation" aria-label="{{nav}}">
           <a href="#research">{{research}}</a>
           <a href="#engine">{{engine}}</a>
+          <a href="#papers">{{papersNav}}</a>
           <a href="#hardware">{{hardware}}</a>
           <span class="menu-language">{{languageOptions}}</span>
         </nav>
         <div class="nav-end">
           <span class="language-switch">{{languageOptions}}</span>
-          <a class="contact-nav" href="#contact">{{contact}}</a>
+          <a class="button light contact-nav" href="#contact">{{contact}}</a>
           <button hidden class="menu-button" aria-label="{{menu}}" aria-controls="navigation" aria-expanded="false">
             <i></i><i></i>
           </button>
@@ -74,9 +75,16 @@
         </div>
         <div class="wrap hero-inner">
           <div class="hero-type">
+            <a class="notice" href="#papers">
+              <span class="notice-tag">{{noticeTag}}</span><span>{{notice}}</span>
+              <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v9M4.5 9 8 12.5 11.5 9" /></svg>
+            </a>
             <h1 id="hero-title">{{headlineA}}<br /><span>{{headlineB}}</span></h1>
             <p class="hero-intro">{{intro}}</p>
-            <a class="text-link" href="#research">{{explore}}</a>
+            <div class="actions">
+              <a class="button light" href="#research">{{explore}}</a>
+              <a class="button glass" href="#papers">{{explorePapers}}</a>
+            </div>
           </div>
           <button
             type="button"
@@ -92,26 +100,58 @@
       </section>
       <section id="research" class="research section">
         <div class="wrap">
-          <div class="section-lead">
-            <div class="section-label"><span class="hairline"></span>{{research}}</div>
+          <div class="thesis">
             <div>
               <h2>{{thesisA}}<br />{{thesisB}}</h2>
               <p class="lead-copy">{{thesis}}</p>
             </div>
+            <div class="convergence" aria-hidden="true">
+              <i class="lens speech-light"></i>
+              <i class="lens gesture-light"></i>
+              <i class="lens context-light"></i>
+              <span class="signal speech-light">{{signalSpeech}}</span>
+              <span class="signal gesture-light">{{signalGesture}}</span>
+              <span class="signal context-light">{{signalContext}}</span>
+              <span class="signal-intent">{{signalIntent}}</span>
+            </div>
           </div>
           <div class="principles">
             <article>
-              <div class="symbol waves" aria-hidden="true"></div>
+              <div class="study align-study" aria-hidden="true">
+                <span>{{signalSpeech}}</span>
+                <div class="waves"></div>
+                <span>{{signalGesture}}</span>
+                <svg viewBox="0 0 240 36" preserveAspectRatio="none">
+                  <path d="M0 30C34 30 44 8 78 8S116 18 132 18s22 0 34 0c24 0 26-13 74-13" />
+                </svg>
+                <span>{{signalContext}}</span>
+                <div class="windows"><i></i><i></i><i></i></div>
+                <b></b>
+              </div>
               <h3>{{themeA}}</h3>
               <p>{{themeACopy}}</p>
             </article>
             <article>
-              <div class="symbol layers" aria-hidden="true"><i></i><i></i><i></i></div>
+              <div class="study preview-study" aria-hidden="true">
+                <div class="preview-folder">
+                  <span><i class="folder-icon"></i>{{archive}}</span>
+                  <div class="preview-file"><i></i>{{file}}</div>
+                </div>
+                <span class="preview-state">{{readout2}}</span>
+              </div>
               <h3>{{themeB}}</h3>
               <p>{{themeBCopy}}</p>
             </article>
             <article>
-              <div class="symbol correction" aria-hidden="true"><i></i><i></i></div>
+              <div class="study correct-study" aria-hidden="true">
+                <svg viewBox="0 0 200 120" preserveAspectRatio="none">
+                  <path class="old" d="M0 60C80 60 90 26 200 26" />
+                  <path class="new" d="M0 60C80 60 90 94 200 94" />
+                </svg>
+                <i class="origin"></i>
+                <span class="old">{{archive}}</span>
+                <span class="new">{{review}}</span>
+              </div>
               <h3>{{themeC}}</h3>
               <p>{{themeCCopy}}</p>
             </article>
@@ -120,86 +160,90 @@
       </section>
       <section id="engine" class="engine section">
         <div class="wrap">
-          <div class="section-lead">
-            <div class="section-label"><span class="hairline"></span>{{engine}}</div>
-            <div>
-              <h2>{{demoTitle}}</h2>
-              <p class="lead-copy">{{demoIntro}}</p>
-            </div>
+          <div class="section-head">
+            <h2>{{demoTitle}}</h2>
+            <p class="lead-copy">{{demoIntro}}</p>
           </div>
-          <div id="experiment" data-step="0" data-folder="0">
-            <div class="experiment-copy">
-              <div class="stage-copy" aria-live="off" aria-atomic="true">
-                <div data-panel="0">
-                  <h3>{{readout0}}</h3>
-                  <p>{{note0}}</p>
-                </div>
-                <div data-panel="1" inert>
-                  <h3>{{readout1}}</h3>
-                  <p>{{note1}}</p>
-                </div>
-                <div data-panel="2" inert>
-                  <h3>{{readout2}}</h3>
-                  <p>{{note2}}</p>
-                </div>
-                <div data-panel="3" inert>
-                  <h3>{{readout3}}</h3>
-                  <p>{{note3}}</p>
-                </div>
-                <div data-panel="correction" inert>
-                  <h3>{{correctionTitle}}</h3>
-                  <p>{{correctionNote}}</p>
-                </div>
-              </div>
-              <button
-                type="button"
-                id="study-playback"
-                class="study-playback"
-                data-pause="{{studyPause}}"
-                data-play="{{studyPlay}}"
-                hidden
-              >
-                <i aria-hidden="true"></i><span>{{studyPause}}</span>
-              </button>
+          <div class="stage">
+            <div class="stage-light" aria-hidden="true">
+              <i class="lens speech-light"></i>
+              <i class="lens gesture-light"></i>
+              <i class="lens context-light"></i>
             </div>
-            <div class="instrument">
-              <div class="instrument-head">
-                <span>{{workspace}}</span
-                ><span
-                  class="speech"
-                  data-speech="{{utterance0}}|{{utterance1}}|{{utterance2}}|{{utterance3}}"
-                  data-correction="{{correctionSpeech}}"
-                  data-revised="{{revisedSpeech}}"
-                  >{{utterance0}}</span
+            <div id="experiment" data-step="0" data-folder="0">
+              <div class="experiment-copy">
+                <div class="stage-copy" aria-live="off" aria-atomic="true">
+                  <div data-panel="0">
+                    <h3>{{readout0}}</h3>
+                    <p>{{note0}}</p>
+                  </div>
+                  <div data-panel="1" inert>
+                    <h3>{{readout1}}</h3>
+                    <p>{{note1}}</p>
+                  </div>
+                  <div data-panel="2" inert>
+                    <h3>{{readout2}}</h3>
+                    <p>{{note2}}</p>
+                  </div>
+                  <div data-panel="3" inert>
+                    <h3>{{readout3}}</h3>
+                    <p>{{note3}}</p>
+                  </div>
+                  <div data-panel="correction" inert>
+                    <h3>{{correctionTitle}}</h3>
+                    <p>{{correctionNote}}</p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  id="study-playback"
+                  class="study-playback"
+                  data-pause="{{studyPause}}"
+                  data-play="{{studyPlay}}"
+                  hidden
                 >
+                  <i aria-hidden="true"></i><span>{{studyPause}}</span>
+                </button>
               </div>
-              <div class="desk">
-                <div class="source-file">
-                  <div class="waveform" aria-hidden="true"></div>
-                  <div class="file-label">{{file}}</div>
+              <div class="instrument">
+                <div class="instrument-head">
+                  <span>{{workspace}}</span
+                  ><span
+                    class="speech"
+                    data-speech="{{utterance0}}|{{utterance1}}|{{utterance2}}|{{utterance3}}"
+                    data-correction="{{correctionSpeech}}"
+                    data-revised="{{revisedSpeech}}"
+                    >{{utterance0}}</span
+                  >
                 </div>
-                <svg class="routes" aria-hidden="true" focusable="false">
-                  <path class="wire" data-wire="0" />
-                  <path class="wire" data-wire="1" />
-                  <path class="travel" />
-                  <circle class="packet" r="3.5" />
-                </svg>
-                <div class="folders" role="group" aria-label="{{folders}}">
-                  <button type="button" data-dest="0" class="folder" aria-pressed="true" disabled>
-                    <i class="folder-icon"></i><span>{{archive}}</span
-                    ><small class="arrived" hidden>{{file}}</small>
-                  </button>
-                  <button type="button" data-dest="1" class="folder" aria-pressed="false" disabled>
-                    <i class="folder-icon"></i><span>{{review}}</span
-                    ><small class="arrived" hidden>{{file}}</small>
-                  </button>
+                <div class="desk">
+                  <div class="source-file">
+                    <div class="waveform" aria-hidden="true"></div>
+                    <div class="file-label">{{file}}</div>
+                  </div>
+                  <svg class="routes" aria-hidden="true" focusable="false">
+                    <path class="wire" data-wire="0" />
+                    <path class="wire" data-wire="1" />
+                    <path class="travel" />
+                    <circle class="packet" r="3.5" />
+                  </svg>
+                  <div class="folders" role="group" aria-label="{{folders}}">
+                    <button type="button" data-dest="0" class="folder" aria-pressed="true" disabled>
+                      <i class="folder-icon"></i><span>{{archive}}</span
+                      ><small class="arrived" hidden>{{file}}</small>
+                    </button>
+                    <button type="button" data-dest="1" class="folder" aria-pressed="false" disabled>
+                      <i class="folder-icon"></i><span>{{review}}</span
+                      ><small class="arrived" hidden>{{file}}</small>
+                    </button>
+                  </div>
                 </div>
-              </div>
-              <div class="stage-nav" role="group" aria-label="{{timeline}}">
-                <button data-stage="0" aria-pressed="true">{{listen}}</button
-                ><button data-stage="1" aria-pressed="false">{{ground}}</button
-                ><button data-stage="2" aria-pressed="false">{{prepare}}</button
-                ><button data-stage="3" aria-pressed="false">{{commit}}</button>
+                <div class="stage-nav" role="group" aria-label="{{timeline}}">
+                  <button data-stage="0" aria-pressed="true">{{listen}}</button
+                  ><button data-stage="1" aria-pressed="false">{{ground}}</button
+                  ><button data-stage="2" aria-pressed="false">{{prepare}}</button
+                  ><button data-stage="3" aria-pressed="false">{{commit}}</button>
+                </div>
               </div>
             </div>
           </div>
@@ -209,28 +253,43 @@
           </div>
         </div>
       </section>
-      <section id="hardware" class="hardware section">
-        <div class="wrap hardware-grid">
-          <div class="product-photo">
-            <img
-              src="/assets/ring-in-hand.webp"
-              decoding="async"
-              alt="{{productAlt}}"
-              width="1300"
-              height="680"
-            />
+      <section id="papers" class="papers section">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>{{papersTitle}}</h2>
+            <p class="lead-copy">{{papersIntro}}</p>
           </div>
-          <div class="product-copy">
-            <div class="section-label"><span class="hairline"></span>{{practice}}</div>
-            <h2>{{productTitle}}</h2>
-            <p>{{productBody}}</p>
-            <a class="text-link" href="{{productUrl}}">{{productLink}}</a>
+          {{papers}}
+        </div>
+      </section>
+      <section id="hardware" class="hardware section">
+        <div class="wrap">
+          <div class="hardware-card">
+            <div class="product-photo">
+              <img
+                src="/assets/ring-in-hand.webp"
+                loading="lazy"
+                decoding="async"
+                alt="{{productAlt}}"
+                width="1300"
+                height="680"
+              />
+            </div>
+            <div class="product-copy">
+              <h2>{{productTitle}}</h2>
+              <p>{{productBody}}</p>
+              <a class="button light" href="{{productUrl}}">{{productLink}}</a>
+            </div>
           </div>
         </div>
       </section>
     </main>
     <footer id="contact">
       <div class="wrap">
+        <div class="contact-band">
+          <h2>{{contactTitle}}</h2>
+          <a class="contact-email" href="mailto:contact@synolabs.org">contact@synolabs.org</a>
+        </div>
         <div class="footer-top">
           <div class="footer-brand">
             <a class="brand" href="{{home}}" aria-label="Syno Labs">
@@ -246,14 +305,15 @@
               <a href="#experiment">{{studyLink}}</a>
             </div>
             <div>
+              <h3>{{papersNav}}</h3>
+              <a href="#egou">{{paperEgoU}}</a>
+              <a href="#egou-report">{{reportEgoU}}</a>
+            </div>
+            <div>
               <h3>{{hardware}}</h3>
               <a href="{{productUrl}}">{{productTitle}}</a>
               <a href="{{productUrl}}/about">{{ringAbout}}</a>
               <a href="{{productUrl}}/demo">{{ringDemo}}</a>
-            </div>
-            <div>
-              <h3>{{contact}}</h3>
-              <a class="footer-email" href="mailto:contact@synolabs.org">contact@synolabs.org</a>
             </div>
           </nav>
         </div>
