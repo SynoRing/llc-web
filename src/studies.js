@@ -1,3 +1,4 @@
+import { figure, setLightPlaying } from "./convergence.js";
 import { bindPlayback } from "./playback.js";
 import { bindSignalWave } from "./signal-wave.js";
 
@@ -16,6 +17,7 @@ const playback = bindPlayback(hero, toggle, (active) => {
     if (error.name !== "AbortError" && video.paused) playback.pause();
   });
 });
+playback.watch(figure, setLightPlaying);
 video.addEventListener("error", () => {
   playback.pause();
   toggle.hidden = true;

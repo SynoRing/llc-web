@@ -172,6 +172,8 @@ header {
   min-height: 42px;
 }
 .brand img { width: 72px; height: auto; filter: invert(1); }
+/* Centre the letters, not the picture: the tail of the y takes up its lower part. */
+.nav-wrap .brand img { translate: 0 9%; }
 .main-nav, .nav-end, .language-switch, .menu-language { display: flex; align-items: center; }
 .main-nav { gap: 4px; font-size: 0.925rem; }
 .main-nav > a {
@@ -336,9 +338,9 @@ h1 span { color: #8f8f96; }
 }
 
 /* Lights */
-.speech-light { --light: var(--speech); --angle: -90deg; }
-.gesture-light { --light: var(--gesture); --angle: 150deg; }
-.context-light { --light: var(--context); --angle: 30deg; }
+.speech-light { --light: var(--speech); }
+.gesture-light { --light: var(--gesture); }
+.context-light { --light: var(--context); }
 .lens {
   position: absolute;
   border-radius: 50%;
@@ -356,35 +358,36 @@ h1 span { color: #8f8f96; }
   gap: clamp(32px, 5vw, 80px);
   align-items: center;
 }
+/* The rings are drawn in convergence.js; the words stand outside them. */
 .convergence {
   position: relative;
-  isolation: isolate;
   container-type: inline-size;
   aspect-ratio: 1.16;
 }
-.convergence .lens, .signal, .signal-intent { left: 50%; top: 52%; }
-.convergence .lens {
-  width: 42cqi;
-  height: 50cqi;
-  transform: translate(-50%, -50%)
-    translate(calc(cos(var(--angle)) * (12cqi + 16cqi * var(--spread))), calc(sin(var(--angle)) * (12cqi + 12cqi * var(--spread))))
-    rotate(18deg);
-}
-.signal, .signal-intent {
-  position: absolute;
-  font-size: clamp(0.875rem, 2.5cqi, 1.05rem);
-  font-weight: 500;
-  color: #0a0a0b;
-}
+.convergence canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.signal, .signal-intent { position: absolute; white-space: nowrap; transform: translate(-50%, -50%); }
 .signal {
-  transform: translate(-50%, -50%)
-    translate(calc(cos(var(--angle)) * (27cqi + 6cqi * var(--spread))), calc(sin(var(--angle)) * (27cqi + 3cqi * var(--spread))));
+  font-size: clamp(0.95rem, 2.9cqi, 1.2rem);
+  color: #dcdce0;
+  opacity: calc(1.6 - 2.5 * var(--spread));
 }
+/* Each word moves with its ring. Speech, seen first, lights up first. */
+.signal.speech-light {
+  left: 50%;
+  top: calc(6.6% - 5cqi * var(--spread));
+  opacity: calc(2.2 - 2.5 * var(--spread));
+  transform: translate(-50%, calc(-100% - 8px));
+}
+.signal.gesture-light { left: calc(11.5% - 9.5cqi * var(--spread)); top: calc(86% + 2.5cqi * var(--spread)); }
+.signal.context-light { left: calc(88.5% + 9.5cqi * var(--spread)); top: calc(86% + 2.5cqi * var(--spread)); }
 .signal-intent {
-  transform: translate(-50%, -50%);
-  font-size: clamp(1rem, 3.4cqi, 1.4rem);
+  left: 50%;
+  top: 52.7%;
+  font-size: clamp(1.2rem, 4.6cqi, 1.9rem);
+  font-weight: 500;
   letter-spacing: -0.02em;
-  opacity: calc(1 - 2 * var(--spread));
+  color: #0a0a0b;
+  opacity: calc(1.2 - 3 * var(--spread));
 }
 .principles {
   display: grid;
@@ -827,6 +830,7 @@ footer .wrap { padding-block: clamp(64px, 7vw, 112px) 28px; }
   padding-top: 40px;
   border-top: 1px solid #ffffff1f;
 }
+.footer-brand .brand { margin-top: -3px; }
 .footer-brand > p { max-width: 34ch; margin-top: 12px; color: var(--mist); font-size: 0.95rem; line-height: 1.55; }
 .footer-link-groups { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(18px, 3vw, 52px); }
 .footer-link-groups > div { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
@@ -945,7 +949,7 @@ html[lang="zh-CN"] :is(p, figcaption):not([lang]) { line-height: 1.7; letter-spa
     .convergence {
       animation: converge linear both;
       animation-timeline: view();
-      animation-range: entry 30% cover 50%;
+      animation-range: entry 15% cover 38%;
     }
     @keyframes converge {
       from { --spread: 1; }
